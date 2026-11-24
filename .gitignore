@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# outputs written by the analysis scripts
+threshold_confound/
+interval_method/
