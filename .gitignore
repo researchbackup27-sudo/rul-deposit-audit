@@ -3,3 +3,10 @@ __pycache__/
 # outputs written by the analysis scripts
 threshold_confound/
 interval_method/
+# outputs of the extraction modules and the reproduction scripts, run from the repository root
+/accumulators/
+/units/
+/stratified_resampling/
+/grouped_resampling.json
+/threshold_sensitivity.json
+/h3_fold_labels.json

@@ -1,0 +1,152 @@
+{
+ "config": {
+  "pilot": false,
+  "repeats": [
+   0,
+   1,
+   2
+  ],
+  "window": {
+   "polymer": 30,
+   "cmapss": 30,
+   "femto": 10
+  },
+  "point_stride": {
+   "polymer": 5,
+   "cmapss": 2,
+   "femto": 1
+  },
+  "n_folds": {
+   "polymer": 10,
+   "cmapss": 5,
+   "femto": 17
+  },
+  "gbm": {
+   "max_iter": 300,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 20,
+   "l2_regularization": 1.0,
+   "early_stopping": false,
+   "random_state": 0
+  },
+  "audit_boot": 2000,
+  "eval_boot": 2000,
+  "femto_stride": 5,
+  "burn_in": 0.1,
+  "rho_min": 0.3,
+  "redundant": 0.8,
+  "numpy": "2.0.2",
+  "pandas": "2.3.3"
+ },
+ "decision": {
+  "polymer": {
+   "H1_ind_beats_age": true,
+   "H1_skill": [
+    0.20498840021684628,
+    0.10295062292094197,
+    0.31341774515168885
+   ],
+   "H2_ind_beats_clk": false,
+   "H2_diff": [
+    0.03267469812346302,
+    -0.04283850230546675,
+    0.09529880515796459
+   ],
+   "H1b_ind_beats_age_gbm": [
+    false,
+    0.03947715240194716,
+    -0.0573111293703907,
+    0.11228135564218034
+   ],
+   "H3": null,
+   "role": "secondary (underpowered)"
+  },
+  "cmapss": {
+   "H1_ind_beats_age": true,
+   "H1_skill": [
+    0.37942741943817626,
+    0.35461986355300545,
+    0.40335389167604996
+   ],
+   "H2_ind_beats_clk": true,
+   "H2_diff": [
+    0.06030847277695939,
+    0.04476374205643628,
+    0.07536872039366939
+   ],
+   "H1b_ind_beats_age_gbm": [
+    true,
+    0.35916784665857326,
+    0.3323273072210428,
+    0.3847149466301842
+   ],
+   "H3": {
+    "n_ind": 10,
+    "n_clock": 5,
+    "auc": 0.64,
+    "p": 0.43956043956043955,
+    "median_skill_ind": 0.2423220553586422,
+    "median_skill_clock": 0.17286156359239768
+   },
+   "role": "primary"
+  },
+  "femto": {
+   "H1_ind_beats_age": false,
+   "H1_skill": [
+    0.042469027341830556,
+    -0.16908506167228585,
+    0.2516551924618752
+   ],
+   "H2_ind_beats_clk": false,
+   "H2_diff": [
+    -0.05173987274758152,
+    -0.24241938209162128,
+    0.1777911418661758
+   ],
+   "H1b_ind_beats_age_gbm": [
+    false,
+    -0.12173340907569696,
+    -0.3362795107400773,
+    0.08696150906992262
+   ],
+   "H3": {
+    "n_ind": 1,
+    "n_clock": 1,
+    "auc": 0.0,
+    "p": 1.0,
+    "median_skill_ind": 0.04478757412250167,
+    "median_skill_clock": 0.04646555939360297
+   },
+   "role": "secondary (underpowered)"
+  }
+ },
+ "files": [
+  "contrasts.csv",
+  "fig_per_channel_cmapss.pdf",
+  "fig_per_channel_cmapss.png",
+  "fig_per_channel_femto.pdf",
+  "fig_per_channel_femto.png",
+  "fig_per_channel_polymer.pdf",
+  "fig_per_channel_polymer.png",
+  "fig_skill_cmapss.pdf",
+  "fig_skill_cmapss.png",
+  "fig_skill_femto.pdf",
+  "fig_skill_femto.png",
+  "fig_skill_polymer.pdf",
+  "fig_skill_polymer.png",
+  "fold_audits.json",
+  "oof_predictions.csv.gz",
+  "per_channel_oof.csv.gz",
+  "per_channel_skill.csv",
+  "per_unit_errors.csv",
+  "series_cmapss.csv.gz",
+  "series_femto.csv.gz",
+  "series_polymer.csv.gz",
+  "skill_summary.csv",
+  "skill_vs_age_gbm.csv",
+  "units_cmapss.csv",
+  "units_femto.csv",
+  "units_polymer.csv"
+ ]
+}

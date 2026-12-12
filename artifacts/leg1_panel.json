@@ -1,0 +1,162 @@
+{
+ "description": "Leg 1 per split: R^2 of the released target on the record length (in sample), with percentile bootstrap intervals for the splits that are not determined by construction, and the polymer OLS fit of lifetime on row count.",
+ "leg1": [
+  {
+   "deposit": "Polymer extrusion filter",
+   "split": "all (60 runs)",
+   "n_units": 60,
+   "r2": 0.999546,
+   "spearman": 0.999805,
+   "exact_identity_rate": 0.9166666666666666,
+   "note": "lifetime == n_rows exactly in 55/60; ICC(2,1) = 0.999776"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD001 train",
+   "n_units": 100,
+   "r2": 1.0,
+   "spearman": 1.0,
+   "exact_identity_rate": 1.0,
+   "note": "runs to failure; total life == N by construction"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD001 test",
+   "n_units": 100,
+   "r2": 0.3575624644267821,
+   "spearman": -0.6014476890651903,
+   "exact_identity_rate": null,
+   "note": "truncated before failure; released target is residual life"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD002 train",
+   "n_units": 260,
+   "r2": 1.0,
+   "spearman": 1.0,
+   "exact_identity_rate": 1.0,
+   "note": "runs to failure; total life == N by construction"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD002 test",
+   "n_units": 259,
+   "r2": 0.45718794833535426,
+   "spearman": -0.7015095259511658,
+   "exact_identity_rate": 0.003861003861003861,
+   "note": "truncated before failure; released target is residual life"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD003 train",
+   "n_units": 100,
+   "r2": 1.0,
+   "spearman": 1.0,
+   "exact_identity_rate": 1.0,
+   "note": "runs to failure; total life == N by construction"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD003 test",
+   "n_units": 100,
+   "r2": 0.23445488174570306,
+   "spearman": -0.5510896818326692,
+   "exact_identity_rate": null,
+   "note": "truncated before failure; released target is residual life"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD004 train",
+   "n_units": 249,
+   "r2": 1.0,
+   "spearman": 1.0,
+   "exact_identity_rate": 1.0,
+   "note": "runs to failure; total life == N by construction"
+  },
+  {
+   "deposit": "C-MAPSS",
+   "split": "FD004 test",
+   "n_units": 248,
+   "r2": 0.170684026559226,
+   "spearman": -0.45993894407244085,
+   "exact_identity_rate": null,
+   "note": "truncated before failure; released target is residual life"
+  },
+  {
+   "deposit": "FEMTO",
+   "split": "Learning_set",
+   "n_units": 6,
+   "r2": 1.0,
+   "spearman": 1.0,
+   "exact_identity_rate": null,
+   "note": "runs to failure; total life == N * 10 s"
+  },
+  {
+   "deposit": "FEMTO",
+   "split": "Full_Test_Set",
+   "n_units": 11,
+   "r2": 1.0,
+   "spearman": 1.0,
+   "exact_identity_rate": null,
+   "note": "same bearings, released run-to-failure"
+  },
+  {
+   "deposit": "FEMTO",
+   "split": "Test_set",
+   "n_units": 11,
+   "r2": 0.09186522417165266,
+   "spearman": 0.5968124823274489,
+   "exact_identity_rate": 0.0,
+   "note": "same bearings, truncated; target is residual life measured as (N_full - N_test) * 10 s"
+  }
+ ],
+ "l1_ci": [
+  {
+   "split": "C-MAPSS FD001 test",
+   "n": 100,
+   "r2": 0.3575624644267821,
+   "r2_ci_lo": 0.21903282603013957,
+   "r2_ci_hi": 0.5048413358306563,
+   "spearman_p": 3.66075145984027e-11
+  },
+  {
+   "split": "C-MAPSS FD002 test",
+   "n": 259,
+   "r2": 0.45718794833535426,
+   "r2_ci_lo": 0.39026793623807265,
+   "r2_ci_hi": 0.5261910485408495,
+   "spearman_p": 1.0954391617573785e-39
+  },
+  {
+   "split": "C-MAPSS FD003 test",
+   "n": 100,
+   "r2": 0.23445488174570306,
+   "r2_ci_lo": 0.10097107606346242,
+   "r2_ci_hi": 0.400594297071521,
+   "spearman_p": 2.8286081406249836e-09
+  },
+  {
+   "split": "C-MAPSS FD004 test",
+   "n": 248,
+   "r2": 0.170684026559226,
+   "r2_ci_lo": 0.09431545957345136,
+   "r2_ci_hi": 0.2618759290888033,
+   "spearman_p": 2.1911398217157963e-14
+  },
+  {
+   "split": "FEMTO Test_set",
+   "n": 11,
+   "r2": 0.09186522417165266,
+   "r2_ci_lo": 0.0004099568369695329,
+   "r2_ci_hi": 0.7334616347081611,
+   "spearman_p": 0.052575930923091416
+  }
+ ],
+ "polymer_leg1": {
+  "r2_ols": 0.999563363306345,
+  "r2_zero_param": 0.9995462873697896,
+  "slope": 1.0030964619180938,
+  "intercept": -0.5486770883878378,
+  "n": 60
+ }
+}

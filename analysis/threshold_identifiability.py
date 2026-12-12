@@ -170,9 +170,8 @@ print(f"\n  confound is material: {nonlin_ok}")
 
 # ------------------------------------------------------------------ (3) invert onto FEMTO
 head("(3) what omega is the observed FEMTO kurtosis interval consistent with?")
-# Per-unit arrays are derived from a public deposit and are not redistributed
-# here. Point RUL_ACCUMULATORS at your own extraction output to run this part;
-# everything above it is simulation and needs no data.
+# Per-unit arrays: set RUL_ACCUMULATORS=artifacts/accumulators (or your own extraction
+# output) to run this part; everything above it is simulation and needs no data.
 ACC = Path(os.environ.get("RUL_ACCUMULATORS", "accumulators")) / "femto.json"
 if not ACC.exists():
     print(f"  SKIPPED: no per-unit arrays at {ACC}.")

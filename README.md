@@ -54,7 +54,7 @@ control built only from exponents in `[0, 1]` cannot tell the two rules apart.
 excursion proportional to lifetime. It does not rule out a nonlinear dependence on lifetime,
 and it does not show that the channel senses damage. A `clock-like` verdict is not a
 no-value verdict either: such a channel can still improve a remaining-life model over age
-alone. Read the third leg as a ranking of channels, not a filter.
+alone. Read the third leg as a screen that names channels to drop, not as a ranking of the best ones.
 
 ## Run the control first
 
@@ -224,9 +224,11 @@ bound, so the two-sided interval is widened to level `1 - 2(0.05)/m`, which puts
 the upper tail and controls the family-wise error of the clearance scan at 0.05. A second
 arm repeats this at the stricter family-wise level 0.025.
 
-Both scripts read per-unit arrays for the parts that rescore a real panel. Those arrays
-are derived from four public deposits and are not redistributed here, so those sections
-skip cleanly and the simulation sections run standalone. To rescore a panel of your own,
+Both scripts read per-unit arrays for the parts that rescore a real panel. Without them those
+sections skip cleanly and the simulation sections run standalone. The paper's arrays are in
+`artifacts/accumulators/` (see "Reproducing the paper" below), so
+`RUL_ACCUMULATORS=artifacts/accumulators python analysis/interval_method.py` rescores the
+paper's panel. To rescore a panel of your own,
 point the environment variable `RUL_ACCUMULATORS` at a folder holding one
 `<deposit>.json` per deposit, each `{"acc": <the dict l3_accumulate returns, without
 __meta__>, "meta": {"label_channel": <name or null>}}`. `interval_method.py` loops over the
@@ -249,6 +251,11 @@ that deposit, which are fixed in the script and checked only when the arrays are
 * `analysis/interval_method.py` adds a family-wise 0.025 arm (`bonferroni025`).
 * New: `analysis/downstream_benchmark.py`, the downstream remaining-life benchmark, with a
   synthetic demo, a C-MAPSS loader and the random and ranking arms; it needs scikit-learn.
+* New: `extraction/` (raw deposit files to per-unit arrays, one module per deposit),
+  `checks/` (the file-count and timestamp checks), `analysis/stratified_resampling.py`,
+  `analysis/threshold_sensitivity.py`, `analysis/grouped_resampling.py`,
+  `analysis/h3_fold_labels.py`, `VERSIONS.md`, and the derived per-unit arrays in
+  `artifacts/`. See "Reproducing the paper".
 * README figures corrected: a channel with `omega = 0` is cleared in 0.668 of panels at
   17 units (not every time), one with `omega = 1` covers unity in 0.912 (not 92.8%), and a
   saturating transient with `tau` a quarter of the median lifetime is cleared in 0.547
@@ -302,6 +309,71 @@ depend on it.
 To run it on your own deposit, pass per-unit frames, lifetimes and strata to `run_benchmark`,
 with `normalise` if your channels need per-regime scaling fitted on training units.
 
+## Reproducing the paper
+
+Everything below runs from the repository root, on a CPU. `VERSIONS.md` lists the public copy
+of each deposit the paper read, with its version, file manifest and the checksums that exist.
+
+**From the raw deposits to per-unit arrays.** `extraction/` holds one module per deposit. Each
+`load(directory)` returns the frames (unit -> channels in time order), lifetimes, strata and
+label channel exactly as the paper audited them, and the command line writes the accumulator
+(`rul_audit.l3_accumulate`, burn-in 0.10) that every script below reads. `--units` also writes
+the per-unit table of lifetimes and strata. `DIR` is the local folder of the public copy.
+
+| Command | What it reduces |
+|---|---|
+| `python -m extraction.polymer DIR --out accumulators/polymer.json --units units/units_polymer.csv` | six 1 Hz channels; the 1 kHz current to a per-second RMS; the back-EMF residual `v - R i` with `R` fitted per run by least squares. Reads the Zenodo archives zipped or unpacked |
+| `python -m extraction.cmapss DIR --variant raw --out accumulators/cmapss_raw.json` | the four training sets as released |
+| `python -m extraction.cmapss DIR --variant norm --out accumulators/cmapss_norm.json --units units/units_cmapss.csv` | the same, regime z-scored per sub-dataset |
+| `python -m extraction.femto DIR --out accumulators/femto.json --units units/units_femto.csv` | 17 run-to-failure bearings; RMS and kurtosis per axis at a snapshot stride of 5, temperature; lifetime from the unstrided count |
+| `python -m extraction.ims DIR --out accumulators/ims.json` | three tests; RMS and kurtosis per bearing at a file stride of 8 |
+
+**The release-versus-documentation checks** behind the five discrepancies the paper reports.
+They read file names, row counts and timestamps only, and print each measured value next to
+the documented one.
+
+| Command | Checks |
+|---|---|
+| `python -m checks.polymer_release DIR` | records stop at the event (median duration minus lifetime) against 10 s of recording after it; 27,801 documented low-frequency samples against the rows present, and which run holds the shortfall; the start offset between the 1 Hz and 1 kHz files of every run against a 36 ms maximum |
+| `python -m checks.femto_bearing1_4 COPY_A [COPY_B]` | Bearing1_4's `Full_Test_Set` file count against its stated residual life of 339 s, with the other ten test bearings as controls; with two copies, every bearing folder is compared between them |
+| `python -m checks.ims_filecount DIR [--readme PDF]` | file count and timestamp span of each test against the readme; tests 1 and 2 are controls |
+
+**Derived outputs.** `artifacts/` holds the paper's per-unit arrays (`accumulators/`), the
+per-unit lifetimes and strata (`units/`) and the per-split Leg 1 values (`leg1_panel.json`),
+described in `artifacts/README.md`. They are summary statistics, not signals, and they are
+enough to rerun every script in this section that does not start from the raw files:
+
+```python
+import json, rul_audit as R
+d = json.load(open("artifacts/accumulators/cmapss_norm.json"))
+# the label channel is stored in "meta", outside "acc", so pass it explicitly
+print(R.l3_verdicts(d["acc"], seed=1, label_channel=d["meta"]["label_channel"]))
+```
+
+At seed 1 this counts 10 indicators on C-MAPSS normalised, 0 as released, 1 on FEMTO, 2 on
+the polymer deposit and 0 on IMS.
+
+**Analyses on the per-unit arrays.**
+
+| Command | Reproduces |
+|---|---|
+| `python analysis/stratified_resampling.py --acc artifacts/accumulators --units artifacts/units` | every Leg 3 verdict with units resampled within their operating group (C-MAPSS sub-dataset, FEMTO condition, polymer failure mode), against the pooled resampling, over 20 seeds; the pooled arm is checked against `l3_verdicts`; plus exponents fitted within each group. About four minutes |
+| `python analysis/leg1_panel.py --cmapss DIR --femto DIR --polymer DIR --check artifacts/leg1_panel.json` | the Leg 1 panel from the raw deposit files: R^2 of the released target on the record length per split, compared with the stored values |
+| `python analysis/threshold_sensitivity.py --acc artifacts/accumulators --leg1 artifacts/leg1_panel.json` | the range of Leg 1 cuts that leaves every verdict unchanged, and the Leg 3 indicator counts over a grid of trendability (0.20 to 0.40) and redundancy (0.70 to 0.90) cuts |
+| `python analysis/grouped_resampling.py --acc artifacts/accumulators --benchmark artifacts/benchmark` | a two-stage group bootstrap and leave-one-group-out for every Leg 3 verdict, and for the benchmark's H1, H1b and H2 contrasts |
+| `python analysis/h3_fold_labels.py --benchmark artifacts/benchmark` | the single-channel ranking test (H3) with each channel labelled on the fold's training units rather than on the full panel, with a channel-level permutation null |
+
+`artifacts/benchmark/` holds the outputs of the paper's benchmark run (`per_unit_errors.csv`,
+`oof_predictions.csv.gz`, `per_channel_oof.csv.gz`, `per_channel_skill.csv`,
+`fold_audits.json`, `summary.json` and `units_<deposit>.csv`; about 58 MB, the file schemas are
+in each script's docstring). `analysis/downstream_benchmark.py` returns the same predictions and
+fold labels in memory rather than writing them, and does not fit the single-channel models H3
+uses, so these saved files are what the H3 and grouped benchmark checks read.
+Without `--benchmark`, `grouped_resampling.py` runs its Leg 3 part only, from
+`--units artifacts/units`. The last three scripts check the paper's published values first
+and stop if they are not reproduced; `--no-published-check` skips that for a panel of your
+own.
+
 ## Citation
 
 If you use this, please cite the accompanying paper. Citation details will be added here on
@@ -309,4 +381,12 @@ acceptance.
 
 ## Licence
 
-MIT.
+The code is released under the MIT licence (`LICENSE`). The files in `artifacts/` are per-unit
+summaries derived from the public deposits and keep the terms of their sources:
+
+* polymer extrusion filter: derived from the Zenodo record doi:10.5281/zenodo.25037472 by
+  Ferreira et al., licensed CC BY 4.0; `artifacts/units/units_polymer.csv` restates its
+  per-run lifetimes and failure modes, with credit to the authors;
+* C-MAPSS: derived from the NASA Prognostics Center of Excellence data repository;
+* FEMTO / PRONOSTIA and IMS: summary statistics and file counts only, derived from the public
+  challenge and test-stand data named in `VERSIONS.md`; no signal is redistributed.

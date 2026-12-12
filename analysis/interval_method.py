@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rul_audit as R
 
 OUT = Path("interval_method"); OUT.mkdir(exist_ok=True)
-# Not redistributed; see the README.
+# Per-unit arrays: artifacts/accumulators (see the README).
 ACC = Path(os.environ.get("RUL_ACCUMULATORS", "accumulators"))
 DEPOSITS = ["polymer", "cmapss_raw", "cmapss_norm", "femto", "ims"]
 SEEDS = list(range(1, 21))
