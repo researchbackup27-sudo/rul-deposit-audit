@@ -376,8 +376,23 @@ own.
 
 ## Citation
 
-If you use this, please cite the accompanying paper. Citation details will be added here on
-acceptance.
+If you use this, please cite the accompanying paper:
+
+M. Daga, S. P. Ramu, "Reusability of public run-to-failure datasets for reliability prognostics:
+A three-leg audit of target determination, event provenance, and clock-like channels",
+Results in Engineering 33 (2027) 114829. https://doi.org/10.1016/j.rineng.2026.114829
+
+```bibtex
+@article{daga2027reusability,
+  title   = {Reusability of public run-to-failure datasets for reliability prognostics: A three-leg audit of target determination, event provenance, and clock-like channels},
+  author  = {Daga, Miit and Ramu, Swarna Priya},
+  journal = {Results in Engineering},
+  volume  = {33},
+  pages   = {114829},
+  year    = {2027},
+  doi     = {10.1016/j.rineng.2026.114829}
+}
+```
 
 ## Licence
 
